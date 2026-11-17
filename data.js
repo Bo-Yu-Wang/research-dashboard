@@ -20,8 +20,9 @@ const dashboard = {
     { year: "2023", name: "14th International Conference on Applications of Statistics and Probability in Civil Engineering (ICASP14)", location: "Dublin, Ireland", dates: "Jul.", title: "The Method for Structural Reliability Analysis Considering the First Three Moments as Interval Variables", titleLink: "https://www.researchgate.net/publication/385504113_The_method_for_structural_reliability_analysis_considering_the_first_three_moments_as_interval_variables", status: "Oral" },
     { year: "2023", name: "International Forum on Reliability Engineering and Risk Management (IFRERM2023)", location: "Yokohama, Japan", dates: "Feb.", title: "Reliability Analysis Considering Uncertain Moments as Interval Variables", status: "Online Oral" }
   ],
+  // Paper titles use Title Case; keep articles, conjunctions and prepositions lowercase.
   papers: [
-    { type: "Journal", title: "Third moment method for reliability analysis with uncertain moments characterized as interval variables", link: "https://doi.org/10.1016/j.strusafe.2024.102499", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang*", "Yan-Gang Zhao"], journal: "Structural Safety 111, 102499 (2024)", status: "Published", comment: "", history: [
+    { type: "Journal", title: "Third Moment Method for Reliability Analysis with Uncertain Moments Characterized as Interval Variables", link: "https://doi.org/10.1016/j.strusafe.2024.102499", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang*", "Yan-Gang Zhao"], journal: "Structural Safety 111, 102499 (2024)", status: "Published", comment: "", history: [
       { date: "2023-02-03", journal: "RESS", event: "Submitted" },
       { date: "2023-12-15", journal: "RESS", event: "Rejected" },
       { date: "2023-12-27", journal: "SS", event: "Submitted" },
@@ -30,7 +31,7 @@ const dashboard = {
       { date: "2024-06-21", journal: "SS", event: "Revision 3 submitted" },
       { date: "2024-06-26", journal: "SS", event: "Accepted" }
     ] },
-    { type: "Journal", title: "Third Moment Method for Reliability Analysis involving Independent Parametric Probability-Boxes", link: "https://doi.org/10.1016/j.apm.2025.116488", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang*", "Yan-Gang Zhao", "Marcos A. Valdebenito", "Matthias G.R. Faes"], journal: "Applied Mathematical Modelling 151, 116488 (2025)", status: "Published", comment: "", history: [
+    { type: "Journal", title: "Third Moment Method for Reliability Analysis Involving Independent Parametric Probability-Boxes", link: "https://doi.org/10.1016/j.apm.2025.116488", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang*", "Yan-Gang Zhao", "Marcos A. Valdebenito", "Matthias G.R. Faes"], journal: "Applied Mathematical Modelling 151, 116488 (2025)", status: "Published", comment: "", history: [
       { date: "2024-10-04", journal: "JEM", event: "Submitted" },
       { date: "2024-12-06", journal: "JEM", event: "Rejected" },
       { date: "2024-12-09", journal: "AMM", event: "Submitted" },
@@ -45,6 +46,7 @@ const dashboard = {
       { date: "2026-10-25", journal: "SS", event: "Rejected" }
     ] },
     { type: "Journal", title: "TIRA-CL: Time-Dependent Imprecise Reliability Analysis with Interval-Valued Correlation Lengths", authors: ["Boyu Wang", "Xuan-Yi Zhang*", "Marcos", "Yan-Gang Zhao", "Matthias"], journal: "Aiming for RESS", status: "Writing the first draft", comment: "Submission date: -" },
-    { type: "Journal", title: "IS for Dynamic Reliability of Linear Structures under Non-Gaussian Non-White Noise Excitation", authors: ["To be discussed"], journal: "-", status: "Writing the first draft", comment: "Submission date: -" }
+    { type: "Journal", title: "IS for Dynamic Reliability of Linear Structures under Non-Gaussian Non-White Noise Excitation", authors: ["To be discussed"], journal: "-", status: "Writing the first draft", comment: "Submission date: -" },
+    { type: "Journal", title: "Time-Dependent Reliability Analysis of Engineering Structures under Epistemic Uncertainty: An Overview of Models and Methods", authors: ["To be discussed"], journal: "Aiming for Journal of Engineering Risk (JER)", status: "Planned", comment: "Submission date: -" }
   ]
 };

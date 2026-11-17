@@ -19,3 +19,7 @@
 ## 日期来源
 
 投稿历史目前依据提供的个人记录录入：RESS → SS 对应 2024 年 Structural Safety 论文，JEM → AMM 对应 2025 年 Applied Mathematical Modelling 论文；2026 年 SS 稿件更新为 8 月 19 日投稿、10 月 25 日拒稿。这些对应关系已由本人确认。两篇已发表论文的收稿、最终修改及接收日期已依据提供的期刊截图补齐；投稿历史截止 Accepted，不列出上线或正式版本事件。个人记录中的中间修改日期保留。历史会议只给出月份时不推测具体日程。
+
+## 论文标题规范
+
+所有现有及新增论文均使用 Title Case：实词首字母大写；冠词、连接词和介词等虚词（如 a、an、the、and、or、of、for、with、as、in、under）小写，标题或冒号后副标题的首词仍大写。连字符连接的实词分别大写（如 Time-Dependent、Interval-Valued），缩写（如 IS、TIRA-CL）保留原样。此规范适用于 `papers` 中的每个 `title`，填写时直接存储规范化标题。
