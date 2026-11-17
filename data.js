@@ -4,7 +4,7 @@ const dashboard = {
   title: "Boyu‘s Research Dashboard",
   subtitle: "Personal academic research planning",
   interests: ["Structural reliability analysis", "Imprecise probability", "Time-dependent reliability"],
-  timeline: { start: "2026-08-01", months: 8 },
+  timeline: { start: "2026-09-01", months: 8 },
   // New tasks automatically use the next color in this palette; explicit colors may use these values.
   ganttPalette: ["#76758b", "#ddacaa", "#b783bd", "#f1ab3d", "#f2a869", "#9ba5a4", "#c4b0a1", "#dcccb8", "#5b7352", "#294925"],
   tasks: [
