@@ -1,6 +1,6 @@
 # Research Dashboard
 
-简洁的静态科研主页。没有数据库、登录、构建工具或插件。示例论文及导师为占位内容。
+简洁的静态科研主页。没有数据库、登录、构建工具或插件。通过 `data.js` 维护科研任务、会议与论文记录。
 
 ## 部署
 1. 在 GitHub 创建新的仓库 `research-dashboard`（不要覆盖原有个人主页）。普通 GitHub Pages 网站为公开访问；请不要放入未公开论文或私人数据。
@@ -9,9 +9,13 @@
 4. 部署成功后访问 `https://YOUR-USERNAME.github.io/research-dashboard/`。
 
 ## 更新
-在 GitHub 仓库打开 `data.js`，点击铅笔编辑并 Commit changes。所有设备访问同一个地址，部署完成后显示更新结果。日期采用 YYYY-MM-DD。甘特图按每月上中下旬自动计算，可为一个任务填写多个日期区间。颜色可选 rose、yellow、green、purple。修改布局才需要编辑 `index.html`。
+在 GitHub 仓库打开 `data.js`，点击铅笔编辑并 Commit changes。所有设备访问同一个地址，部署完成后显示更新结果。日期采用 YYYY-MM-DD。甘特图按每月上中下旬自动计算，可为一个任务填写多个日期区间。甘特图采用 `ganttPalette` 中的十种配色（76758b、ddacaa、b783bd、f1ab3d、f2a869、9ba5a4、c4b0a1、dcccb8、5b7352、294925）。任务不填写 `color` 时按顺序自动选色，用完后循环；需要固定颜色时可填写色板中的十六进制颜色，例如 `color: "#76758b"`。会议的 `link` 放在会议名称上，`titleLink` 放在报告题目上，`status` 可填写 Oral、Online Oral 或 Planned。`dates` 使用 `Sep. 2-6` 格式，不重复年份；只有月份时填写 `Oct.`。论文的 `link` 指向 DOI，`history` 保存 `{ date: "YYYY-MM-DD", journal: "SS", event: "Submitted" }` 投稿事件，在页面中展开查看。修改布局才需要编辑 `index.html`。
 
 ## 本地预览
 将两个文件放在同一目录，浏览器打开 `index.html` 即可。
 
 若需要仅自己查看：请使用私有仓库 README 或其他带访问控制的托管服务，不要将私有数据部署到公开 Pages。隐藏网址不是权限保护。
+
+## 日期来源
+
+投稿历史目前依据提供的个人记录录入：RESS → SS 对应 2024 年 Structural Safety 论文，JEM → AMM 对应 2025 年 Applied Mathematical Modelling 论文；2026 年 SS 稿件更新为 8 月 19 日投稿、10 月 25 日拒稿。这些对应关系已由本人确认。两篇已发表论文的收稿、最终修改、接收及上线日期已依据提供的期刊截图补齐；Structural Safety 的正式版本日期也已补入。个人记录中的中间修改日期保留。历史会议只给出月份时不推测具体日程。
