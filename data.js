@@ -11,7 +11,7 @@ const dashboard = {
     { name: "Journal paper: TIRA-CL", periods: [["2026-08-01", "2026-11-10"]] },
     { name: "Journal Paper: TIPP-C", periods: [["2026-08-01", "2026-08-20"], ["2026-10-21", "2026-11-10"]] },
     { name: "Journal paper: IS for dynamic reliability analysis", periods: [["2026-11-01", "2026-11-30"]] },
-    { name: "REC2026 Slides", periods: [["2026-08-11", "2026-08-31"]] }
+    { name: "Journal paper: Overview of epistemic uncertainty in TRA", periods: [["2027-01-01", "2027-03-30"]] }
   ],
   conferences: [
     { year: "2027", name: "15th International Conference on Applications of Statistics and Probability in Civil Engineering (ICASP15)", link: "https://www.icasp15.com/", location: "Melbourne, Victoria, Australia", dates: "Dec. 13-16", title: "To be determined", status: "Planned" },
@@ -26,19 +26,18 @@ const dashboard = {
       { date: "2024-12-06", journal: "JEM", event: "Rejected" },
       { date: "2024-12-09", journal: "AMM", event: "Submitted" },
       { date: "2025-03-04", journal: "AMM", event: "Rejected" },
-      { date: "2025-05-30", journal: "AMM", event: "Resubmitted / received" },
+      { date: "2025-05-30", journal: "AMM", event: "Resubmitted" },
       { date: "2025-08-30", journal: "AMM", event: "Revision 1 submitted" },
-      { date: "2025-09-04", journal: "AMM", event: "Revision 2 submitted" },
-      { date: "2025-09-29", journal: "AMM", event: "Received in revised form" },
+      { date: "2025-09-29", journal: "AMM", event: "Revision 2 submitted" },
       { date: "2025-10-03", journal: "AMM", event: "Accepted" }
     ] },
     { type: "Journal", title: "Third moment method for reliability analysis with uncertain moments characterized as interval variables", link: "https://doi.org/10.1016/j.strusafe.2024.102499", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang*", "Yan-Gang Zhao"], journal: "Structural Safety 111, 102499 (2024)", status: "Published", comment: "", history: [
-      { date: "2023-02-03", journal: "RESS", event: "Initial submission" },
-      { date: "2023-12-15", journal: "RESS", event: "Completed — rejected" },
-      { date: "2023-12-27", journal: "SS", event: "Received" },
+      { date: "2023-02-03", journal: "RESS", event: "Submitted" },
+      { date: "2023-12-15", journal: "RESS", event: "Rejected" },
+      { date: "2023-12-27", journal: "SS", event: "Submitted" },
       { date: "2024-03-26", journal: "SS", event: "Revision 1 submitted" },
       { date: "2024-05-28", journal: "SS", event: "Revision 2 submitted" },
-      { date: "2024-06-21", journal: "SS", event: "Revision 3 submitted / revised" },
+      { date: "2024-06-21", journal: "SS", event: "Revision 3 submitted" },
       { date: "2024-06-26", journal: "SS", event: "Accepted" }
     ] },
     { type: "Journal", title: "Reliability Analysis with Uncertain Correlation Coefficients Modeled as Interval Variables", authors: ["Boyu Wang", "Xuan-Yi Zhang*", "Marcos", "Yan-Gang Zhao", "Matthias"], journal: "Structural Safety", status: "Rejected", comment: "", history: [
