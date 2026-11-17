@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Research Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#172b4d;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main{max-width:1440px;margin:0 auto;padding:30px 28px 64px}header{border-bottom:1px solid #dfe3e8;padding-bottom:17px;margin-bottom:28px}h1{font-size:29px;line-height:1.2;margin:0 0 5px;color:#172b4d}header p{color:#687585;margin:0}h2{font-size:23px;color:#579600;margin:30px 0 10px;letter-spacing:-.45px}ul{margin:0;padding-left:36px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #d5dae2;text-align:left;padding:9px 11px;vertical-align:top}th{background:#eff1f3;font-weight:650}a{color:#4b8500;text-underline-offset:2px}a:hover{color:#315a00}.table-wrap{overflow-x:auto}.timeline{width:max-content;min-width:820px;max-width:100%;table-layout:fixed}.timeline th,.timeline td{text-align:center;padding:8px 4px;min-width:49px}.timeline th:first-child,.timeline td:first-child{text-align:left;padding-left:11px;width:290px;min-width:290px}.timeline thead tr:nth-child(2) th{background:white;font-weight:400}.timeline .rose{background:#fde5e5}.timeline .yellow{background:#fae6a1}.timeline .green{background:#49c592}.timeline .purple{background:#df79b7}.papers{min-width:900px}.papers td:nth-child(2){width:40%}.papers td:nth-child(5){font-weight:600}.small{color:#6b7683;font-size:12px;margin-top:8px}footer{border-top:1px solid #dfe3e8;margin-top:36px;padding-top:12px;color:#6b7683;font-size:12px}@media(max-width:600px){main{padding:20px 14px 40px}h1{font-size:25px}h2{font-size:21px}}
+</style></head><body><main>
+<header><h1 id="title"></h1><p id="subtitle"></p></header>
+<section><h2>Supervisors</h2><ul id="supervisors"></ul></section>
+<section><h2>Research Interests</h2><ul id="interests"></ul></section>
+<section><h2>Gantt Chart</h2><div class="table-wrap"><table class="timeline" id="timeline"></table></div><p class="small">Each month is divided into days 1–10, 11–20 and 21–end of month.</p></section>
+<section><h2>Intended Conference Attendance</h2><div class="table-wrap"><table id="conferences"></table></div></section>
+<section><h2>Papers Developed or in Development</h2><div class="table-wrap"><table class="papers" id="papers"></table></div></section>
+<footer>Research Dashboard · Maintained through GitHub</footer>
+</main><script src="data.js"></script><script>
+const $=id=>document.getElementById(id);
+function node(tag,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;}
+function cell(row,tag,value){const el=node(tag,value);row.append(el);return el;}
+function table(id,headers,rows){const t=$(id);const head=t.createTHead().insertRow();headers.forEach(h=>cell(head,'th',h));const body=t.createTBody();for(const values of rows){const row=body.insertRow();for(const v of values){const td=cell(row,'td');if(v instanceof Node)td.append(v);else td.textContent=v??'–';}}}
+function link(url){const a=node('a',url||'–');if(/^https?:\/\//i.test(url||'')){a.href=url;a.target='_blank';a.rel='noopener noreferrer';}return a;}
+function lines(arr){const div=node('div');for(const a of arr||[])div.append(node('div',a));return div;}
+function iso(d){return d.toISOString().slice(0,10);}
+const d=dashboard; document.title=d.title; $('title').textContent=d.title;$('subtitle').textContent=d.subtitle;
+for(const id of ['supervisors','interests'])d[id].forEach(x=>$(id).append(node('li',x)));
+const t=$('timeline'), head=t.createTHead(), first=head.insertRow(), second=head.insertRow(), body=t.createTBody();cell(first,'th','Task');cell(second,'th','');
+const start=new Date(d.timeline.start+'T00:00:00Z'), slots=[];
+for(let i=0;i<d.timeline.months;i++){const y=start.getUTCFullYear(),m=start.getUTCMonth()+i;const a=new Date(Date.UTC(y,m,1));const month=cell(first,'th',a.toLocaleDateString('en',{month:'short',year:'numeric',timeZone:'UTC'}));month.colSpan=3;for(const [j,p] of [[1,[1,10]],[2,[11,20]],[3,[21,new Date(Date.UTC(y,m+1,0)).getUTCDate()]]]){cell(second,'th',['1st','2nd','3rd'][j-1]);slots.push([iso(new Date(Date.UTC(y,m,p[0]))),iso(new Date(Date.UTC(y,m,p[1])))]);}}
+for(const task of d.tasks){const row=body.insertRow();cell(row,'td',task.name);for(const [a,b] of slots){const td=cell(row,'td','');const active=task.periods.some(([s,e])=>s<=b&&e>=a);if(active){td.className=task.color;td.title=task.name+': '+a+' – '+b;td.setAttribute('aria-label',td.title);}}}
+table('conferences',['Year','Conference','Link','Location','Dates'],d.conferences.map(c=>[c.year,c.name,link(c.link),c.location,c.dates]));
+table('papers',['Type','Name','Authors','Journal and/or Conference','Status','Project','Comment'],d.papers.map(p=>[p.type,p.title,lines(p.authors),p.journal,p.status,p.project,p.comment]));
+</script></body></html>
