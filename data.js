@@ -1,7 +1,7 @@
 // Edit this file on GitHub, then Commit changes. Dates: YYYY-MM-DD.
 // This site is PUBLIC on ordinary GitHub Pages. Keep confidential data out.
 const dashboard = {
-  title: "Research Dashboard",
+  title: "Boyu‘s Research Dashboard",
   subtitle: "Personal academic research planning",
   interests: ["Structural reliability analysis", "Imprecise probability", "Time-dependent reliability"],
   timeline: { start: "2026-08-01", months: 4 },
@@ -14,18 +14,14 @@ const dashboard = {
     { name: "REC2026 Slides", periods: [["2026-08-11", "2026-08-31"]] }
   ],
   conferences: [
-    { year: "2027", name: "ICASP15", link: "https://www.icasp15.com/", location: "Melbourne, Victoria, Australia", dates: "Dec. 13-16", title: "To be determined", status: "Planned" },
+    { year: "2027", name: "15th International Conference on Applications of Statistics and Probability in Civil Engineering (ICASP15)", link: "https://www.icasp15.com/", location: "Melbourne, Victoria, Australia", dates: "Dec. 13-16", title: "To be determined", status: "Planned" },
     { year: "2026", name: "11th International Workshop on Reliable Engineering Computing (REC2026)", link: "https://rec2026.web.tu-dortmund.de/", location: "Dortmund, Germany", dates: "Sep. 2-6", title: "Hybrid Reliability Analysis with Uncertainty in Correlation Coefficients and First Two Statistical Moments", titleLink: "https://doi.org/10.17877/tudobooks-11.161", status: "Oral" },
     { year: "2024", name: "9th International Symposium on Reliability Engineering and Risk Management (ISRERM2024)", location: "Hefei, China", dates: "Oct.", title: "Reliability Analysis Considering Uncertain Correlation Coefficients as Interval Variables", status: "Oral" },
     { year: "2023", name: "14th International Conference on Applications of Statistics and Probability in Civil Engineering (ICASP14)", location: "Dublin, Ireland", dates: "Jul.", title: "The Method for Structural Reliability Analysis Considering the First Three Moments as Interval Variables", titleLink: "https://www.researchgate.net/publication/385504113_The_method_for_structural_reliability_analysis_considering_the_first_three_moments_as_interval_variables", status: "Oral" },
     { year: "2023", name: "International Forum on Reliability Engineering and Risk Management (IFRERM2023)", location: "Yokohama, Japan", dates: "Feb.", title: "Reliability Analysis Considering Uncertain Moments as Interval Variables", status: "Online Oral" }
   ],
   papers: [
-    { type: "Journal", title: "Reliability Analysis with Uncertain Correlation Coefficients Modeled as Interval Variables", authors: ["Boyu Wang", "Xuan-Yi Zhang*", "Marcos", "Yan-Gang Zhao", "Matthias"], journal: "Structural Safety", status: "Rejected", project: "-", comment: "", history: [
-      { date: "2026-08-19", journal: "SS", event: "Submitted" },
-      { date: "2026-10-25", journal: "SS", event: "Rejected" }
-    ] },
-    { type: "Journal", title: "Third Moment Method for Reliability Analysis involving Independent Parametric Probability-Boxes", link: "https://doi.org/10.1016/j.apm.2025.116488", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang*", "Yan-Gang Zhao", "Marcos A. Valdebenito", "Matthias G.R. Faes"], journal: "Applied Mathematical Modelling 151, 116488 (2025)", status: "Published", project: "-", comment: "", history: [
+    { type: "Journal", title: "Third Moment Method for Reliability Analysis involving Independent Parametric Probability-Boxes", link: "https://doi.org/10.1016/j.apm.2025.116488", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang*", "Yan-Gang Zhao", "Marcos A. Valdebenito", "Matthias G.R. Faes"], journal: "Applied Mathematical Modelling 151, 116488 (2025)", status: "Published", comment: "", history: [
       { date: "2024-10-04", journal: "JEM", event: "Submitted" },
       { date: "2024-12-06", journal: "JEM", event: "Rejected" },
       { date: "2024-12-09", journal: "AMM", event: "Submitted" },
@@ -34,21 +30,22 @@ const dashboard = {
       { date: "2025-08-30", journal: "AMM", event: "Revision 1 submitted" },
       { date: "2025-09-04", journal: "AMM", event: "Revision 2 submitted" },
       { date: "2025-09-29", journal: "AMM", event: "Received in revised form" },
-      { date: "2025-10-03", journal: "AMM", event: "Accepted" },
-      { date: "2025-10-08", journal: "AMM", event: "Available online" }
+      { date: "2025-10-03", journal: "AMM", event: "Accepted" }
     ] },
-    { type: "Journal", title: "Third moment method for reliability analysis with uncertain moments characterized as interval variables", link: "https://doi.org/10.1016/j.strusafe.2024.102499", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang*", "Yan-Gang Zhao"], journal: "Structural Safety 111, 102499 (2024)", status: "Published", project: "-", comment: "", history: [
+    { type: "Journal", title: "Third moment method for reliability analysis with uncertain moments characterized as interval variables", link: "https://doi.org/10.1016/j.strusafe.2024.102499", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang*", "Yan-Gang Zhao"], journal: "Structural Safety 111, 102499 (2024)", status: "Published", comment: "", history: [
       { date: "2023-02-03", journal: "RESS", event: "Initial submission" },
       { date: "2023-12-15", journal: "RESS", event: "Completed — rejected" },
       { date: "2023-12-27", journal: "SS", event: "Received" },
       { date: "2024-03-26", journal: "SS", event: "Revision 1 submitted" },
       { date: "2024-05-28", journal: "SS", event: "Revision 2 submitted" },
       { date: "2024-06-21", journal: "SS", event: "Revision 3 submitted / revised" },
-      { date: "2024-06-26", journal: "SS", event: "Accepted" },
-      { date: "2024-07-05", journal: "SS", event: "Available online" },
-      { date: "2024-07-10", journal: "SS", event: "Version of Record" }
+      { date: "2024-06-26", journal: "SS", event: "Accepted" }
     ] },
-    { type: "Journal", title: "TIRA-CL: Time-Dependent Imprecise Reliability Analysis with Interval-Valued Correlation Lengths", authors: ["Boyu Wang", "Xuan-Yi Zhang*", "Marcos", "Yan-Gang Zhao", "Matthias"], journal: "Aiming for RESS", status: "Writing the first draft", project: "-", comment: "Submission date: -" },
-    { type: "Journal", title: "IS for Dynamic Reliability of Linear Structures under Non-Gaussian Non-White Noise Excitation", authors: ["To be discussed"], journal: "-", status: "Writing the first draft", project: "-", comment: "Submission date: -" }
+    { type: "Journal", title: "Reliability Analysis with Uncertain Correlation Coefficients Modeled as Interval Variables", authors: ["Boyu Wang", "Xuan-Yi Zhang*", "Marcos", "Yan-Gang Zhao", "Matthias"], journal: "Structural Safety", status: "Rejected", comment: "", history: [
+      { date: "2026-08-19", journal: "SS", event: "Submitted" },
+      { date: "2026-10-25", journal: "SS", event: "Rejected" }
+    ] },
+    { type: "Journal", title: "TIRA-CL: Time-Dependent Imprecise Reliability Analysis with Interval-Valued Correlation Lengths", authors: ["Boyu Wang", "Xuan-Yi Zhang*", "Marcos", "Yan-Gang Zhao", "Matthias"], journal: "Aiming for RESS", status: "Writing the first draft", comment: "Submission date: -" },
+    { type: "Journal", title: "IS for Dynamic Reliability of Linear Structures under Non-Gaussian Non-White Noise Excitation", authors: ["To be discussed"], journal: "-", status: "Writing the first draft", comment: "Submission date: -" }
   ]
 };

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Research Dashboard</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Boyu‘s Research Dashboard</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#172b4d;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main{max-width:1440px;margin:0 auto;padding:30px 28px 64px}header{border-bottom:1px solid #dfe3e8;padding-bottom:17px;margin-bottom:28px}h1{font-size:29px;line-height:1.2;margin:0 0 5px;color:#172b4d}header p{color:#687585;margin:0}h2{font-size:23px;color:#172b4d;margin:30px 0 10px;letter-spacing:-.45px}ul{margin:0;padding-left:36px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #d5dae2;text-align:left;padding:9px 11px;vertical-align:top}th{background:#eff1f3;font-weight:650}a{color:#294b75;text-underline-offset:2px}a:hover{color:#172b4d}.table-wrap{overflow-x:auto}.timeline{width:max-content;min-width:820px;max-width:100%;table-layout:fixed}.timeline th,.timeline td{text-align:center;padding:8px 4px;min-width:49px}.timeline th:first-child,.timeline td:first-child{text-align:left;padding-left:11px;width:290px;min-width:290px}.timeline thead tr:nth-child(2) th{background:white;font-weight:400}.papers{min-width:1100px}.conferences{min-width:1000px}.conferences td:nth-child(5),.conferences td:nth-child(6){white-space:nowrap}.papers td:nth-child(3){min-width:155px}.history{min-width:240px;margin:0;padding-left:18px}.history li+li{margin-top:6px}.history time{font-weight:600}.paper-note{white-space:pre-line}.author-self{font-weight:700}.papers td:nth-child(2){width:40%}.papers td:nth-child(5){font-weight:600}.small{color:#6b7683;font-size:12px;margin-top:8px}footer{border-top:1px solid #dfe3e8;margin-top:36px;padding-top:12px;color:#6b7683;font-size:12px}@media(max-width:600px){main{padding:20px 14px 40px}h1{font-size:25px}h2{font-size:21px}}
 </style></head><body><main>
@@ -8,7 +8,7 @@
 <section><h2>Gantt Chart</h2><div class="table-wrap"><table class="timeline" id="timeline"></table></div><p class="small">Each month is divided into days 1–10, 11–20 and 21–end of month.</p></section>
 <section><h2>Conference Attendance</h2><div class="table-wrap"><table class="conferences" id="conferences"></table></div></section>
 <section><h2>Papers Developed or in Development</h2><div class="table-wrap"><table class="papers" id="papers"></table></div></section>
-<footer>Research Dashboard · Maintained through GitHub</footer>
+<footer>Boyu‘s Research Dashboard · Maintained through GitHub</footer>
 </main><script src="data.js"></script><script>
 const $=id=>document.getElementById(id);
 function node(tag,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;}
@@ -25,5 +25,5 @@ for(const [taskIndex,task] of d.tasks.entries()){const row=body.insertRow();cell
 table('conferences',['Year','Conference','Title','Location','Dates','Status'],d.conferences.map(c=>[c.year,link(c.link,c.name),link(c.titleLink,c.title),c.location,c.dates,c.status]));
 function authors(names){const div=node('div');for(const name of names){const author=node('div',name);if(name==='Bo-Yu Wang'||name==='Boyu Wang')author.className='author-self';div.append(author);}return div;}
 function paperHistory(paper){const div=node('div');if(paper.comment){const note=node('div',paper.comment);note.className='paper-note';div.append(note);}if(paper.history?.length){const details=node('details'),summary=node('summary','Submission history'),list=node('ol');list.className='history';for(const event of paper.history){const item=node('li'),date=node('time',event.date);if(/^\d{4}-\d{2}-\d{2}$/.test(event.date))date.dateTime=event.date;item.append(date,document.createTextNode(' · '+event.journal+' · '+event.event));list.append(item);}details.append(summary,list);div.append(details);}return div;}
-table('papers',['Type','Name','Authors','Journal and/or Conference','Status','Project','Comment'],d.papers.map(p=>[p.type,link(p.link,p.title),authors(p.authors),p.journal,p.status,p.project,paperHistory(p)]));
+table('papers',['Type','Name','Authors','Journal','Status','Comment'],d.papers.map(p=>[p.type,link(p.link,p.title),authors(p.authors),p.journal,p.status,paperHistory(p)]));
 </script></body></html>

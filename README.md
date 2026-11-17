@@ -1,4 +1,4 @@
-# Research Dashboard
+# Boyu‘s Research Dashboard
 
 简洁的静态科研主页。没有数据库、登录、构建工具或插件。通过 `data.js` 维护科研任务、会议与论文记录。
 
@@ -18,4 +18,4 @@
 
 ## 日期来源
 
-投稿历史目前依据提供的个人记录录入：RESS → SS 对应 2024 年 Structural Safety 论文，JEM → AMM 对应 2025 年 Applied Mathematical Modelling 论文；2026 年 SS 稿件更新为 8 月 19 日投稿、10 月 25 日拒稿。这些对应关系已由本人确认。两篇已发表论文的收稿、最终修改、接收及上线日期已依据提供的期刊截图补齐；Structural Safety 的正式版本日期也已补入。个人记录中的中间修改日期保留。历史会议只给出月份时不推测具体日程。
+投稿历史目前依据提供的个人记录录入：RESS → SS 对应 2024 年 Structural Safety 论文，JEM → AMM 对应 2025 年 Applied Mathematical Modelling 论文；2026 年 SS 稿件更新为 8 月 19 日投稿、10 月 25 日拒稿。这些对应关系已由本人确认。两篇已发表论文的收稿、最终修改及接收日期已依据提供的期刊截图补齐；投稿历史截止 Accepted，不列出上线或正式版本事件。个人记录中的中间修改日期保留。历史会议只给出月份时不推测具体日程。
