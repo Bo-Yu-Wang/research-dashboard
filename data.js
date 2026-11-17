@@ -21,6 +21,15 @@ const dashboard = {
     { year: "2023", name: "International Forum on Reliability Engineering and Risk Management (IFRERM2023)", location: "Yokohama, Japan", dates: "Feb.", title: "Reliability Analysis Considering Uncertain Moments as Interval Variables", status: "Online Oral" }
   ],
   papers: [
+    { type: "Journal", title: "Third moment method for reliability analysis with uncertain moments characterized as interval variables", link: "https://doi.org/10.1016/j.strusafe.2024.102499", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang*", "Yan-Gang Zhao"], journal: "Structural Safety 111, 102499 (2024)", status: "Published", comment: "", history: [
+      { date: "2023-02-03", journal: "RESS", event: "Submitted" },
+      { date: "2023-12-15", journal: "RESS", event: "Rejected" },
+      { date: "2023-12-27", journal: "SS", event: "Submitted" },
+      { date: "2024-03-26", journal: "SS", event: "Revision 1 submitted" },
+      { date: "2024-05-28", journal: "SS", event: "Revision 2 submitted" },
+      { date: "2024-06-21", journal: "SS", event: "Revision 3 submitted" },
+      { date: "2024-06-26", journal: "SS", event: "Accepted" }
+    ] },
     { type: "Journal", title: "Third Moment Method for Reliability Analysis involving Independent Parametric Probability-Boxes", link: "https://doi.org/10.1016/j.apm.2025.116488", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang*", "Yan-Gang Zhao", "Marcos A. Valdebenito", "Matthias G.R. Faes"], journal: "Applied Mathematical Modelling 151, 116488 (2025)", status: "Published", comment: "", history: [
       { date: "2024-10-04", journal: "JEM", event: "Submitted" },
       { date: "2024-12-06", journal: "JEM", event: "Rejected" },
@@ -30,15 +39,6 @@ const dashboard = {
       { date: "2025-08-30", journal: "AMM", event: "Revision 1 submitted" },
       { date: "2025-09-29", journal: "AMM", event: "Revision 2 submitted" },
       { date: "2025-10-03", journal: "AMM", event: "Accepted" }
-    ] },
-    { type: "Journal", title: "Third moment method for reliability analysis with uncertain moments characterized as interval variables", link: "https://doi.org/10.1016/j.strusafe.2024.102499", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang*", "Yan-Gang Zhao"], journal: "Structural Safety 111, 102499 (2024)", status: "Published", comment: "", history: [
-      { date: "2023-02-03", journal: "RESS", event: "Submitted" },
-      { date: "2023-12-15", journal: "RESS", event: "Rejected" },
-      { date: "2023-12-27", journal: "SS", event: "Submitted" },
-      { date: "2024-03-26", journal: "SS", event: "Revision 1 submitted" },
-      { date: "2024-05-28", journal: "SS", event: "Revision 2 submitted" },
-      { date: "2024-06-21", journal: "SS", event: "Revision 3 submitted" },
-      { date: "2024-06-26", journal: "SS", event: "Accepted" }
     ] },
     { type: "Journal", title: "Reliability Analysis with Uncertain Correlation Coefficients Modeled as Interval Variables", authors: ["Boyu Wang", "Xuan-Yi Zhang*", "Marcos", "Yan-Gang Zhao", "Matthias"], journal: "Structural Safety", status: "Rejected", comment: "", history: [
       { date: "2026-08-19", journal: "SS", event: "Submitted" },
