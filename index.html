@@ -1,31 +1,1101 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Boyu‘s Research Dashboard</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#fff;color:#172b4d;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main{max-width:1440px;margin:0 auto;padding:30px 28px 64px}header{border-bottom:1px solid #dfe3e8;padding-bottom:17px;margin-bottom:28px}h1{font-size:29px;line-height:1.2;margin:0 0 5px;color:#172b4d}header p{color:#687585;margin:0}h2{font-size:23px;color:#172b4d;margin:30px 0 10px;letter-spacing:-.45px}ul{margin:0;padding-left:36px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #d5dae2;text-align:left;padding:9px 11px;vertical-align:top}th{background:#eff1f3;font-weight:650}a{color:#294b75;text-underline-offset:2px}a:hover{color:#172b4d}.table-wrap{overflow-x:auto}.timeline{width:max-content;min-width:820px;max-width:100%;table-layout:fixed}.timeline th,.timeline td{text-align:center;padding:8px 4px;min-width:49px}.timeline th:first-child,.timeline td:first-child{text-align:left;padding-left:11px;width:290px;min-width:290px}.timeline thead tr:nth-child(2) th{background:white;font-weight:400}.papers{min-width:1100px}.conferences{min-width:1000px}.conferences td:nth-child(5),.conferences td:nth-child(6){white-space:nowrap}.papers td:nth-child(3){min-width:155px}.history{min-width:240px;margin:0;padding-left:18px}.history li+li{margin-top:6px}.history time{font-weight:600}.paper-note{white-space:pre-line}.author-self{font-weight:700}.papers td:nth-child(2){width:40%}.papers td:nth-child(5){font-weight:600}.small{color:#6b7683;font-size:12px;margin-top:8px}footer{border-top:1px solid #dfe3e8;margin-top:36px;padding-top:12px;color:#6b7683;font-size:12px}@media(max-width:600px){main{padding:20px 14px 40px}h1{font-size:25px}h2{font-size:21px}}
-</style></head><body><main>
-<header><h1 id="title"></h1><p id="subtitle"></p></header>
-<section><h2>Research Interests</h2><ul id="interests"></ul></section>
-<section><h2>Gantt Chart</h2><div class="table-wrap"><table class="timeline" id="timeline"></table></div><p class="small">Each month is divided into days 1–10, 11–20 and 21–end of month.</p></section>
-<section><h2>Conference Attendance</h2><div class="table-wrap"><table class="conferences" id="conferences"></table></div></section>
-<section><h2>Papers Developed or in Development</h2><div class="table-wrap"><table class="papers" id="papers"></table></div></section>
-<footer>Boyu‘s Research Dashboard · Maintained through GitHub</footer>
-</main><script src="data.js"></script><script>
-const $=id=>document.getElementById(id);
-function node(tag,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;}
-function cell(row,tag,value){const el=node(tag,value);row.append(el);return el;}
-function table(id,headers,rows){const t=$(id);const head=t.createTHead().insertRow();headers.forEach(h=>cell(head,'th',h));const body=t.createTBody();for(const values of rows){const row=body.insertRow();for(const v of values){const td=cell(row,'td');if(v instanceof Node)td.append(v);else td.textContent=v??'–';}}}
-function link(url,label){if(!/^https?:\/\//i.test(url||''))return node('span',label||'–');const a=node('a',label||url);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
-function iso(d){return d.toISOString().slice(0,10);}
-const d=dashboard; document.title=d.title; $('title').textContent=d.title;$('subtitle').textContent=d.subtitle;
-d.interests.forEach(x=>$('interests').append(node('li',x)));
-const t=$('timeline'), head=t.createTHead(), first=head.insertRow(), second=head.insertRow(), body=t.createTBody();cell(first,'th','Task');cell(second,'th','');
-const [endYear,endMonth]=d.timeline.end.split('-').map(Number);
-const start=new Date(Date.UTC(endYear,endMonth-7,1)), slots=[];
-for(let i=0;i<7;i++){const y=start.getUTCFullYear(),m=start.getUTCMonth()+i;const a=new Date(Date.UTC(y,m,1));const month=cell(first,'th',a.toLocaleDateString('en',{month:'short',year:'numeric',timeZone:'UTC'}));month.colSpan=3;for(const [j,p] of [[1,[1,10]],[2,[11,20]],[3,[21,new Date(Date.UTC(y,m+1,0)).getUTCDate()]]]){cell(second,'th',['1st','2nd','3rd'][j-1]);slots.push([iso(new Date(Date.UTC(y,m,p[0]))),iso(new Date(Date.UTC(y,m,p[1])))]);}}
-const windowStart=slots[0][0],windowEnd=slots[slots.length-1][1];
-for(const [taskIndex,task] of d.tasks.entries()){if(!task.periods.some(([s,e])=>s<=windowEnd&&e>=windowStart))continue;const row=body.insertRow();cell(row,'td',task.name);for(const [a,b] of slots){const td=cell(row,'td','');const active=task.periods.some(([s,e])=>s<=b&&e>=a);if(active){td.style.backgroundColor=task.color||d.ganttPalette[taskIndex%d.ganttPalette.length];td.title=task.name+': '+a+' – '+b;td.setAttribute('aria-label',td.title);}}}
-table('conferences',['Year','Conference','Title','Location','Dates','Status'],d.conferences.map(c=>[c.year,link(c.link,c.name),link(c.titleLink,c.title),c.location,c.dates,c.status]));
-function authors(names){const div=node('div');for(const name of names){const author=node('div',name);if(name==='Bo-Yu Wang'||name==='Boyu Wang')author.className='author-self';div.append(author);}return div;}
-function paperHistory(paper){const div=node('div');if(paper.comment){const note=node('div',paper.comment);note.className='paper-note';div.append(note);}if(paper.history?.length){const details=node('details'),summary=node('summary','Submission history'),list=node('ol');list.className='history';for(const event of paper.history){const item=node('li'),date=node('time',event.date);if(/^\d{4}-\d{2}-\d{2}$/.test(event.date))date.dateTime=event.date;item.append(date,document.createTextNode(' · '+event.journal+' · '+event.event));list.append(item);}details.append(summary,list);div.append(details);}return div;}
-table('papers',['Type','Name','Authors','Journal','Status','Comment'],d.papers.map(p=>[p.type,link(p.link,p.title),authors(p.authors),p.journal,p.status,paperHistory(p)]));
-</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boyu’s Research Dashboard</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('research-dashboard-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-head: #f3f6fa;
+      --surface-head-alt: #ebeef4;
+      --surface-subhead: #ffffff;
+      --surface-alt: #f8fafc;
+      --surface-hover: #f5f8fc;
+      --surface-pill: #f1f5f9;
+      --border: #dce3ec;
+      --border-soft: #e6ebf2;
+      --border-strong: #c5cfdc;
+      --text: #172b4d;
+      --text-secondary: #42526e;
+      --text-muted: #687585;
+      --link: #294b75;
+      --link-hover: #172b4d;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --accent-border: rgba(37, 99, 235, 0.24);
+      --tooltip-bg: #172b4d;
+      --tooltip-text: #f8fafc;
+      --tooltip-muted: #cbd5e1;
+
+      --badge-green-bg: #ecfdf3;
+      --badge-green-text: #166534;
+      --badge-green-dot: #16a34a;
+
+      --badge-blue-bg: #eff6ff;
+      --badge-blue-text: #1e40af;
+      --badge-blue-dot: #2563eb;
+
+      --badge-amber-bg: #fffbeb;
+      --badge-amber-text: #92400e;
+      --badge-amber-dot: #d97706;
+
+      --badge-teal-bg: #f0fdfa;
+      --badge-teal-text: #115e59;
+      --badge-teal-dot: #0d9488;
+
+      --badge-rose-bg: #fef2f2;
+      --badge-rose-text: #991b1b;
+      --badge-rose-dot: #dc2626;
+
+      --badge-slate-bg: #f1f5f9;
+      --badge-slate-text: #475569;
+      --badge-slate-dot: #64748b;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f141c;
+      --surface: #141b25;
+      --surface-head: #1a2331;
+      --surface-head-alt: #202b3b;
+      --surface-subhead: #141b25;
+      --surface-alt: #18202c;
+      --surface-hover: #1c2635;
+      --surface-pill: #1c2635;
+      --border: #2a3648;
+      --border-soft: #222d3d;
+      --border-strong: #3b4b63;
+      --text: #e6edf5;
+      --text-secondary: #b0bfd1;
+      --text-muted: #8091a7;
+      --link: #8bbcf4;
+      --link-hover: #c3defc;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-border: rgba(96, 165, 250, 0.34);
+      --tooltip-bg: #233044;
+      --tooltip-text: #f1f5f9;
+      --tooltip-muted: #9fb0c5;
+
+      --badge-green-bg: rgba(22, 163, 74, 0.16);
+      --badge-green-text: #86efac;
+      --badge-green-dot: #4ade80;
+
+      --badge-blue-bg: rgba(59, 130, 246, 0.16);
+      --badge-blue-text: #93c5fd;
+      --badge-blue-dot: #60a5fa;
+
+      --badge-amber-bg: rgba(217, 119, 6, 0.16);
+      --badge-amber-text: #fcd34d;
+      --badge-amber-dot: #fbbf24;
+
+      --badge-teal-bg: rgba(13, 148, 136, 0.16);
+      --badge-teal-text: #5eead4;
+      --badge-teal-dot: #2dd4bf;
+
+      --badge-rose-bg: rgba(220, 38, 38, 0.16);
+      --badge-rose-text: #fca5a5;
+      --badge-rose-dot: #f87171;
+
+      --badge-slate-bg: rgba(148, 163, 184, 0.15);
+      --badge-slate-text: #cbd5e1;
+      --badge-slate-dot: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 30px 28px 64px;
+    }
+
+    /* Header (original style + top-right nav) */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 17px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 29px;
+      line-height: 1.2;
+      margin: 0 0 5px;
+      color: var(--text);
+    }
+
+    header p {
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .nav-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .nav-links a {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: 5px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .theme-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Section Headings */
+    h2 {
+      font-size: 23px;
+      color: var(--text);
+      margin: 30px 0 10px;
+      letter-spacing: -0.45px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin: 30px 0 10px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+    }
+
+    .section-head-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .window-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      background: var(--surface-pill);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+    }
+
+    .today-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+    }
+
+    .today-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 36px;
+    }
+
+    ul li + li {
+      margin-top: 2px;
+    }
+
+    a {
+      color: var(--link);
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+    }
+
+    /* Shared Tables (original flat academic style, refined palette) */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 14px;
+      background: var(--surface);
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border);
+      text-align: left;
+      padding: 9px 11px;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-head);
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    .conferences tbody tr,
+    .papers tbody tr {
+      transition: background-color 0.12s ease;
+    }
+
+    .conferences tbody tr:hover,
+    .papers tbody tr:hover {
+      background: var(--surface-hover);
+    }
+
+    /* Gantt Chart (original solid-block style + refined palette & today indicator) */
+    .timeline {
+      width: 100%;
+      min-width: 820px;
+      table-layout: fixed;
+    }
+
+    .timeline th,
+    .timeline td {
+      text-align: center;
+      padding: 8px 4px;
+      min-width: 49px;
+      vertical-align: middle;
+    }
+
+    .timeline th:first-child,
+    .timeline td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      text-align: left;
+      padding-left: 11px;
+      padding-right: 11px;
+      width: 290px;
+      min-width: 290px;
+      background: var(--surface);
+    }
+
+    .timeline thead tr:first-child th:first-child {
+      background: var(--surface-head);
+    }
+
+    .timeline thead tr:nth-child(2) th {
+      background: var(--surface-subhead);
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 12.5px;
+    }
+
+    .timeline thead tr:nth-child(2) th:first-child {
+      background: var(--surface-subhead);
+    }
+
+    .timeline .month-alt {
+      background: var(--surface-alt);
+    }
+
+    .timeline thead tr:first-child th.month-alt {
+      background: var(--surface-head-alt);
+    }
+
+    .timeline .month-start {
+      border-left-color: var(--border-strong);
+    }
+
+    .timeline thead tr:first-child th.is-today-month {
+      color: var(--accent);
+    }
+
+    .timeline thead tr:nth-child(2) th.is-today-slot {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 650;
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    .timeline td.is-today-slot {
+      background: var(--accent-soft);
+    }
+
+    .timeline td.gantt-active {
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+      transition: filter 0.12s ease;
+    }
+
+    .timeline td.gantt-active:hover {
+      filter: brightness(0.94);
+    }
+
+    [data-theme="dark"] .timeline td.gantt-active:hover {
+      filter: brightness(1.08);
+    }
+
+    .timeline tbody tr:hover td:first-child {
+      background: var(--surface-hover);
+    }
+
+    /* Floating Gantt Tooltip */
+    .gantt-tooltip {
+      position: fixed;
+      z-index: 100;
+      pointer-events: none;
+      max-width: 300px;
+      padding: 8px 11px;
+      border-radius: 7px;
+      background: var(--tooltip-bg);
+      color: var(--tooltip-text);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+      font-size: 12px;
+      line-height: 1.45;
+      opacity: 0;
+      transform: translateY(3px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .gantt-tooltip.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gantt-tooltip-title {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .gantt-tooltip-range {
+      font-variant-numeric: tabular-nums;
+      color: var(--tooltip-muted);
+    }
+
+    .gantt-tooltip-slot {
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--tooltip-muted);
+      opacity: 0.85;
+    }
+
+    /* Conferences & Papers (original column structure) */
+    .conferences {
+      min-width: 1000px;
+    }
+
+    .conferences td:nth-child(1),
+    .conferences td:nth-child(5),
+    .conferences td:nth-child(6) {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .papers {
+      min-width: 1100px;
+    }
+
+    .papers td:nth-child(2) {
+      width: 40%;
+    }
+
+    .papers td:nth-child(3) {
+      min-width: 155px;
+    }
+
+    .papers td:nth-child(5) {
+      white-space: nowrap;
+    }
+
+    .paper-note {
+      white-space: pre-line;
+    }
+
+    .paper-note.is-muted {
+      color: var(--text-muted);
+    }
+
+    .author-self {
+      font-weight: 700;
+    }
+
+    /* Status Badges (kept from redesign) */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .badge-green {
+      background: var(--badge-green-bg);
+      color: var(--badge-green-text);
+    }
+    .badge-green .status-dot { background: var(--badge-green-dot); }
+
+    .badge-blue {
+      background: var(--badge-blue-bg);
+      color: var(--badge-blue-text);
+    }
+    .badge-blue .status-dot { background: var(--badge-blue-dot); }
+
+    .badge-amber {
+      background: var(--badge-amber-bg);
+      color: var(--badge-amber-text);
+    }
+    .badge-amber .status-dot { background: var(--badge-amber-dot); }
+
+    .badge-teal {
+      background: var(--badge-teal-bg);
+      color: var(--badge-teal-text);
+    }
+    .badge-teal .status-dot { background: var(--badge-teal-dot); }
+
+    .badge-rose {
+      background: var(--badge-rose-bg);
+      color: var(--badge-rose-text);
+    }
+    .badge-rose .status-dot { background: var(--badge-rose-dot); }
+
+    .badge-slate {
+      background: var(--badge-slate-bg);
+      color: var(--badge-slate-text);
+    }
+    .badge-slate .status-dot { background: var(--badge-slate-dot); }
+
+    /* Submission History Mini-Timeline (kept from redesign) */
+    .history-details {
+      margin: 0;
+      min-width: 245px;
+    }
+
+    .paper-note + .history-details {
+      margin-top: 6px;
+    }
+
+    .history-details summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .history-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .history-details summary:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .history-chevron {
+      display: inline-block;
+      font-size: 10px;
+      color: var(--text-muted);
+      transition: transform 0.15s ease;
+    }
+
+    .history-details[open] .history-chevron {
+      transform: rotate(90deg);
+    }
+
+    .history-count {
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .history-timeline {
+      list-style: none;
+      margin: 10px 0 2px 4px;
+      padding: 0 0 0 14px;
+      border-left: 1.5px solid var(--border-strong);
+    }
+
+    .history-item {
+      position: relative;
+      padding: 0 0 7px 4px;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .history-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .history-dot {
+      position: absolute;
+      left: -18.25px;
+      top: 5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--badge-slate-dot);
+      box-shadow: 0 0 0 2px var(--surface);
+    }
+
+    .history-dot.ev-accepted { background: var(--badge-green-dot); }
+    .history-dot.ev-rejected { background: var(--badge-rose-dot); }
+    .history-dot.ev-submitted { background: var(--badge-blue-dot); }
+    .history-dot.ev-revision { background: var(--badge-amber-dot); }
+
+    .history-date {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+      margin-right: 5px;
+    }
+
+    .history-journal {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-pill);
+      padding: 0 5px;
+      border-radius: 4px;
+      margin-right: 5px;
+    }
+
+    .history-event {
+      color: var(--text-secondary);
+    }
+
+    .small {
+      color: var(--text-muted);
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 36px;
+      padding-top: 12px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 720px) {
+      header {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .topbar-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 20px 14px 40px;
+      }
+      h1 {
+        font-size: 25px;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      .timeline th:first-child,
+      .timeline td:first-child {
+        width: 220px;
+        min-width: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1 id="title"></h1>
+        <p id="subtitle"></p>
+      </div>
+      <div class="topbar-actions">
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#section-gantt">Gantt</a>
+          <a href="#section-conferences">Conferences</a>
+          <a href="#section-papers">Papers</a>
+        </nav>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light / dark theme"></button>
+      </div>
+    </header>
+
+    <section>
+      <h2>Research Interests</h2>
+      <ul id="interests"></ul>
+    </section>
+
+    <section id="section-gantt">
+      <div class="section-head">
+        <div class="section-head-left">
+          <h2>Gantt Chart</h2>
+          <span class="window-chip" id="gantt-window-label"></span>
+        </div>
+        <div id="gantt-today-wrap"></div>
+      </div>
+      <div class="table-wrap">
+        <table class="timeline" id="timeline"></table>
+      </div>
+      <p class="small">Each month is divided into days 1–10, 11–20 and 21–end of month.</p>
+    </section>
+
+    <section id="section-conferences">
+      <h2>Conference Attendance</h2>
+      <div class="table-wrap">
+        <table class="conferences" id="conferences"></table>
+      </div>
+    </section>
+
+    <section id="section-papers">
+      <h2>Papers Developed or in Development</h2>
+      <div class="table-wrap">
+        <table class="papers" id="papers"></table>
+      </div>
+    </section>
+
+    <footer id="footer"></footer>
+  </main>
+
+  <div class="gantt-tooltip" id="gantt-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <script src="data.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+
+    function node(tag, text, className) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+
+    function cell(row, tag, value) {
+      const el = node(tag, value);
+      row.append(el);
+      return el;
+    }
+
+    function table(id, headers, rows) {
+      const t = $(id);
+      const head = t.createTHead().insertRow();
+      headers.forEach(h => cell(head, 'th', h));
+      const body = t.createTBody();
+      for (const values of rows) {
+        const row = body.insertRow();
+        for (const v of values) {
+          const td = cell(row, 'td');
+          if (v instanceof Node) td.append(v);
+          else td.textContent = v ?? '–';
+        }
+      }
+    }
+
+    function link(url, label) {
+      if (!/^https?:\/\//i.test(url || '')) return node('span', label || '–');
+      const a = node('a', label || url);
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      return a;
+    }
+
+    function iso(d) {
+      return d.toISOString().slice(0, 10);
+    }
+
+    function todayLocalIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatTodayReadable() {
+      return new Date().toLocaleDateString('en', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    }
+
+    function daysInclusive(startIso, endIso) {
+      const [sy, sm, sd] = startIso.split('-').map(Number);
+      const [ey, em, ed] = endIso.split('-').map(Number);
+      return Math.max(1, Math.round((Date.UTC(ey, em - 1, ed) - Date.UTC(sy, sm - 1, sd)) / 86400000) + 1);
+    }
+
+    function statusTone(status) {
+      const s = (status || '').toLowerCase();
+      if (s.includes('publish') || s.includes('accept')) return 'green';
+      if (s.includes('reject') || s.includes('withdraw')) return 'rose';
+      if (s.includes('submit') || s.includes('review') || s.includes('revis')) return 'amber';
+      if (s.includes('writing') || s.includes('draft') || s.includes('progress')) return 'blue';
+      if (s.includes('oral') || s.includes('poster') || s.includes('keynote') || s.includes('invited')) return 'teal';
+      return 'slate';
+    }
+
+    function statusBadge(status) {
+      const label = status || '–';
+      const badge = node('span', undefined, `status-badge badge-${statusTone(label)}`);
+      badge.append(node('span', undefined, 'status-dot'), document.createTextNode(label));
+      return badge;
+    }
+
+    function eventDotClass(eventText) {
+      const e = (eventText || '').toLowerCase();
+      if (e.includes('accept')) return 'ev-accepted';
+      if (e.includes('reject') || e.includes('withdraw')) return 'ev-rejected';
+      if (e.includes('revision')) return 'ev-revision';
+      if (e.includes('submit')) return 'ev-submitted';
+      return '';
+    }
+
+    function initTheme() {
+      const btn = $('theme-toggle');
+      const sunSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+      const moonSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+      function syncIcon() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.innerHTML = isDark ? sunSvg : moonSvg;
+        btn.title = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+      }
+
+      btn.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const next = isDark ? 'light' : 'dark';
+        if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        else document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('research-dashboard-theme', next); } catch (e) {}
+        syncIcon();
+      });
+
+      syncIcon();
+    }
+
+    const d = dashboard;
+    const todayIso = todayLocalIso();
+
+    document.title = d.title;
+    $('title').textContent = d.title;
+    $('subtitle').textContent = d.subtitle;
+    $('footer').textContent = `${d.title} · Maintained through GitHub`;
+    d.interests.forEach(x => $('interests').append(node('li', x)));
+
+    // Rolling 7-month Gantt window ending at d.timeline.end
+    const t = $('timeline');
+    const head = t.createTHead();
+    const first = head.insertRow();
+    const second = head.insertRow();
+    const body = t.createTBody();
+    cell(first, 'th', 'Task');
+    cell(second, 'th', '');
+
+    const [endYear, endMonth] = d.timeline.end.split('-').map(Number);
+    const start = new Date(Date.UTC(endYear, endMonth - 7, 1));
+    const slots = [];
+    const monthLabels = [];
+
+    for (let i = 0; i < 7; i++) {
+      const monthDate = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + i, 1));
+      const y = monthDate.getUTCFullYear();
+      const m = monthDate.getUTCMonth();
+      const lastDay = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+      const monthLabel = monthDate.toLocaleDateString('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+      monthLabels.push(monthLabel);
+
+      const monthTh = cell(first, 'th', monthLabel);
+      monthTh.colSpan = 3;
+      if (i % 2 === 1) monthTh.classList.add('month-alt');
+      if (i > 0) monthTh.classList.add('month-start');
+
+      const ranges = [
+        ['1st', '1–10', 1, 10],
+        ['2nd', '11–20', 11, 20],
+        ['3rd', `21–${lastDay}`, 21, lastDay]
+      ];
+
+      ranges.forEach(([shortLabel, rangeText, d1, d2], j) => {
+        const sIso = iso(new Date(Date.UTC(y, m, d1)));
+        const eIso = iso(new Date(Date.UTC(y, m, d2)));
+        const isToday = sIso <= todayIso && todayIso <= eIso;
+        if (isToday) monthTh.classList.add('is-today-month');
+
+        const subTh = cell(second, 'th', shortLabel);
+        if (i % 2 === 1) subTh.classList.add('month-alt');
+        if (j === 0 && i > 0) subTh.classList.add('month-start');
+        if (isToday) subTh.classList.add('is-today-slot');
+        subTh.title = `${monthLabel} (${rangeText})`;
+
+        slots.push({
+          start: sIso,
+          end: eIso,
+          shortLabel,
+          rangeText,
+          monthLabel,
+          monthIndex: i,
+          isMonthStart: j === 0,
+          isAlt: i % 2 === 1,
+          isToday
+        });
+      });
+    }
+
+    const windowStart = slots[0].start;
+    const windowEnd = slots[slots.length - 1].end;
+    const todayInWindow = slots.some(s => s.isToday);
+
+    $('gantt-window-label').textContent = `${monthLabels[0]} – ${monthLabels[monthLabels.length - 1]}`;
+    const todayChip = node('span', undefined, 'today-chip');
+    if (todayInWindow) todayChip.append(node('span', undefined, 'today-dot'));
+    todayChip.append(document.createTextNode(`Today: ${formatTodayReadable()}`));
+    $('gantt-today-wrap').append(todayChip);
+
+    // Floating Tooltip
+    const tooltip = $('gantt-tooltip');
+    function showTooltip(event, info) {
+      tooltip.textContent = '';
+      tooltip.append(
+        node('div', info.taskName, 'gantt-tooltip-title'),
+        node('div', info.periodSummary, 'gantt-tooltip-range'),
+        node('div', info.slotSummary, 'gantt-tooltip-slot')
+      );
+      tooltip.classList.add('is-visible');
+      tooltip.setAttribute('aria-hidden', 'false');
+      positionTooltip(event);
+    }
+
+    function positionTooltip(event) {
+      const pad = 12;
+      const rect = tooltip.getBoundingClientRect();
+      let x = event.clientX + 12;
+      let y = event.clientY - rect.height - 10;
+      if (x + rect.width + pad > window.innerWidth) x = Math.max(pad, window.innerWidth - rect.width - pad);
+      if (y < pad) y = event.clientY + 16;
+      tooltip.style.left = `${x}px`;
+      tooltip.style.top = `${y}px`;
+    }
+
+    function hideTooltip() {
+      tooltip.classList.remove('is-visible');
+      tooltip.setAttribute('aria-hidden', 'true');
+    }
+
+    for (const [taskIndex, task] of d.tasks.entries()) {
+      if (!task.periods.some(([s, e]) => s <= windowEnd && e >= windowStart)) continue;
+      const row = body.insertRow();
+      cell(row, 'td', task.name);
+      const color = task.color || d.ganttPalette[taskIndex % d.ganttPalette.length];
+
+      for (const slot of slots) {
+        const td = cell(row, 'td', '');
+        if (slot.isAlt) td.classList.add('month-alt');
+        if (slot.isMonthStart && slot.monthIndex > 0) td.classList.add('month-start');
+        if (slot.isToday) td.classList.add('is-today-slot');
+
+        const matched = task.periods.filter(([s, e]) => s <= slot.end && e >= slot.start);
+        if (matched.length) {
+          td.classList.add('gantt-active');
+          td.style.backgroundColor = color;
+          const periodSummary = matched
+            .map(([s, e]) => `${s} – ${e} (${daysInclusive(s, e)}d)`)
+            .join(' · ');
+          const slotSummary = `${slot.monthLabel} · ${slot.shortLabel} (${slot.rangeText})${slot.isToday ? ' · Current' : ''}`;
+          td.setAttribute('aria-label', `${task.name}: ${periodSummary}`);
+
+          const info = { taskName: task.name, periodSummary, slotSummary };
+          td.addEventListener('mouseenter', ev => showTooltip(ev, info));
+          td.addEventListener('mousemove', positionTooltip);
+          td.addEventListener('mouseleave', hideTooltip);
+        }
+      }
+    }
+
+    table(
+      'conferences',
+      ['Year', 'Conference', 'Title', 'Location', 'Dates', 'Status'],
+      d.conferences.map(c => [
+        c.year,
+        link(c.link, c.name),
+        link(c.titleLink, c.title),
+        c.location,
+        c.dates,
+        statusBadge(c.status)
+      ])
+    );
+
+    function authors(names) {
+      const div = node('div');
+      for (const name of names) {
+        const author = node('div', name);
+        if (name === 'Bo-Yu Wang' || name === 'Boyu Wang') author.className = 'author-self';
+        div.append(author);
+      }
+      return div;
+    }
+
+    function paperHistory(paper) {
+      const div = node('div');
+      if (paper.comment) {
+        const isMuted = /^submission date:\s*[-–]$/i.test(paper.comment.trim());
+        div.append(node('div', paper.comment, isMuted ? 'paper-note is-muted' : 'paper-note'));
+      }
+      if (paper.history?.length) {
+        const details = node('details', undefined, 'history-details');
+        const summary = node('summary');
+        summary.append(
+          node('span', '▸', 'history-chevron'),
+          document.createTextNode('Submission history'),
+          node('span', `(${paper.history.length})`, 'history-count')
+        );
+        const list = node('ol', undefined, 'history-timeline');
+        for (const event of paper.history) {
+          const item = node('li', undefined, 'history-item');
+          const dot = node('span', undefined, `history-dot ${eventDotClass(event.event)}`.trim());
+          const date = node('time', event.date, 'history-date');
+          if (/^\d{4}-\d{2}-\d{2}$/.test(event.date)) date.dateTime = event.date;
+          item.append(
+            dot,
+            date,
+            node('span', event.journal, 'history-journal'),
+            node('span', event.event, 'history-event')
+          );
+          list.append(item);
+        }
+        details.append(summary, list);
+        div.append(details);
+      }
+      return div;
+    }
+
+    table(
+      'papers',
+      ['Type', 'Name', 'Authors', 'Journal', 'Status', 'Comment'],
+      d.papers.map(p => [
+        p.type,
+        link(p.link, p.title),
+        authors(p.authors),
+        p.journal,
+        statusBadge(p.status),
+        paperHistory(p)
+      ])
+    );
+
+    initTheme();
+  </script>
+</body>
+</html>

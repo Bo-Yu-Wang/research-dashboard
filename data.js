@@ -1,7 +1,7 @@
 // Edit this file on GitHub, then Commit changes. Dates: YYYY-MM-DD.
 // This site is PUBLIC on ordinary GitHub Pages. Keep confidential data out.
 const dashboard = {
-  title: "Boyu‘s Research Dashboard",
+  title: "Boyu’s Research Dashboard",
   subtitle: "Personal academic research planning",
   interests: ["Structural reliability analysis", "Imprecise probability", "Time-dependent reliability"],
   timeline: { end: "2027-03" },
@@ -9,10 +9,10 @@ const dashboard = {
   ganttPalette: ["#76758b", "#ddacaa", "#b783bd", "#f1ab3d", "#f2a869", "#9ba5a4", "#c4b0a1", "#dcccb8", "#5b7352", "#294925"],
   tasks: [
     { name: "Journal paper: TIRA-CL", periods: [["2026-08-01", "2026-10-31"], ["2026-11-21", "2026-12-10"]] },
-    { name: "Journal Paper: TIPP-C", periods: [["2026-08-01", "2026-08-20"], ["2026-10-21", "2026-11-30"]] },
+    { name: "Journal paper: TIPP-C", periods: [["2026-08-01", "2026-08-20"], ["2026-10-21", "2026-11-30"]] },
     { name: "Journal paper: IS for dynamic reliability analysis", periods: [["2026-09-01", "2026-09-30"], ["2026-12-01", "2027-01-31"]] },
     { name: "Journal paper: Overview of epistemic uncertainty in TRA", periods: [["2027-01-01", "2027-03-30"]] },
-    { name: "Idea: Rewighting", periods: [["2026-12-01", "2027-01-31"]] }
+    { name: "Idea: Reweighting", periods: [["2026-12-01", "2027-01-31"]] }
   ],
   conferences: [
     { year: "2027", name: "15th International Conference on Applications of Statistics and Probability in Civil Engineering (ICASP15)", link: "https://www.icasp15.com/", location: "Melbourne, Victoria, Australia", dates: "Dec. 13-16", title: "To be determined", status: "Planned" },
