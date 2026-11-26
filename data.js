@@ -1,7 +1,7 @@
 // Edit this file on GitHub, then Commit changes. Dates: YYYY-MM-DD.
 // This site is PUBLIC on ordinary GitHub Pages. Keep confidential data out.
 const dashboard = {
-  title: "Boyu‘s Research Dashboard",
+  title: "Boyu’s Research Dashboard",
   subtitle: "Personal academic research planning",
   interests: ["Structural reliability analysis", "Imprecise probability", "Time-dependent reliability"],
   timeline: { end: "2027-03" },
@@ -9,16 +9,17 @@ const dashboard = {
   ganttPalette: ["#76758b", "#ddacaa", "#b783bd", "#f1ab3d", "#f2a869", "#9ba5a4", "#c4b0a1", "#dcccb8", "#5b7352", "#294925"],
   tasks: [
     { name: "Journal paper: TIRA-CL", periods: [["2026-08-01", "2026-10-31"], ["2026-11-21", "2026-12-10"]] },
-    { name: "Journal Paper: TIPP-C", periods: [["2026-08-01", "2026-08-20"], ["2026-10-21", "2026-11-30"]] },
+    { name: "Journal paper: TIPP-C", periods: [["2026-08-01", "2026-08-20"], ["2026-10-21", "2026-11-30"]] },
     { name: "Journal paper: IS for dynamic reliability analysis", periods: [["2026-09-01", "2026-09-30"], ["2026-12-01", "2027-01-31"]] },
     { name: "Journal paper: Overview of epistemic uncertainty in TRA", periods: [["2027-01-01", "2027-03-30"]] },
-    { name: "Idea: Rewighting", periods: [["2026-12-01", "2027-01-31"]] }
+    { name: "Idea: Reweighting", periods: [["2026-12-01", "2027-01-31"]] }
   ],
   conferences: [
     { year: "2027", name: "15th International Conference on Applications of Statistics and Probability in Civil Engineering (ICASP15)", link: "https://www.icasp15.com/", location: "Melbourne, Victoria, Australia", dates: "Dec. 13-16", title: "To be determined", status: "Planned" },
     { year: "2026", name: "11th International Workshop on Reliable Engineering Computing (REC2026)", link: "https://rec2026.web.tu-dortmund.de/", location: "Dortmund, Germany", dates: "Sep. 2-6", title: "Hybrid Reliability Analysis with Uncertainty in Correlation Coefficients and First Two Statistical Moments", titleLink: "https://doi.org/10.17877/tudobooks-11.161", status: "Oral" },
     { year: "2024", name: "9th International Symposium on Reliability Engineering and Risk Management (ISRERM2024)", location: "Hefei, China", dates: "Oct.", title: "Reliability Analysis Considering Uncertain Correlation Coefficients as Interval Variables", status: "Oral" },
     { year: "2023", name: "14th International Conference on Applications of Statistics and Probability in Civil Engineering (ICASP14)", location: "Dublin, Ireland", dates: "Jul.", title: "The Method for Structural Reliability Analysis Considering the First Three Moments as Interval Variables", titleLink: "https://www.researchgate.net/publication/385504113_The_method_for_structural_reliability_analysis_considering_the_first_three_moments_as_interval_variables", status: "Oral" },
+    { year: "2023", name: "第十二届全国结构设计基础与可靠性学术会议", location: "中国西安", dates: "4月7-9日", title: "前三阶矩为区间变量条件下的结构可靠度分析方法", status: "口头报告" },
     { year: "2023", name: "International Forum on Reliability Engineering and Risk Management (IFRERM2023)", location: "Yokohama, Japan", dates: "Feb.", title: "Reliability Analysis Considering Uncertain Moments as Interval Variables", status: "Online Oral" }
   ],
   // Paper titles use Title Case; keep articles, conjunctions and prepositions lowercase.
@@ -48,6 +49,10 @@ const dashboard = {
     ] },
     { type: "Journal", title: "TIRA-CL: Time-Dependent Imprecise Reliability Analysis with Interval-Valued Correlation Lengths", authors: ["Boyu Wang", "Xuan-Yi Zhang*", "Marcos", "Yan-Gang Zhao", "Matthias"], journal: "Aiming for RESS", status: "Writing the first draft", comment: "Submission date: -" },
     { type: "Journal", title: "IS for Dynamic Reliability of Linear Structures under Non-Gaussian Non-White Noise Excitation", authors: ["To be discussed"], journal: "-", status: "Writing the first draft", comment: "Submission date: -" },
-    { type: "Journal", title: "Time-Dependent Reliability Analysis of Engineering Structures under Epistemic Uncertainty: An Overview of Models and Methods", authors: ["To be discussed"], journal: "Aiming for Journal of Engineering Risk (JER)", status: "Planned", comment: "Submission date: -" }
+    { type: "Journal", title: "Time-Dependent Reliability Analysis of Engineering Structures under Epistemic Uncertainty: An Overview of Models and Methods", authors: ["To be discussed"], journal: "Aiming for Journal of Engineering Risk (JER)", status: "Planned", comment: "Submission date: -" },
+    { type: "Conference", title: "Hybrid Reliability Analysis with Uncertainty in Correlation Coefficients and First Two Statistical Moments", link: "https://doi.org/10.17877/tudobooks-11.161", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang", "Yan-Gang Zhao"], journal: "11th International Workshop on Reliable Engineering Computing (REC2026)", status: "Published", comment: "" },
+    { type: "Conference", title: "Reliability Analysis Considering Uncertain Correlation Coefficients as Interval Variables", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang*", "Yan-Gang Zhao"], journal: "9th International Symposium on Reliability Engineering and Risk Management (ISRERM2024)", status: "Published", comment: "" },
+    { type: "Conference", title: "The Method for Structural Reliability Analysis Considering the First Three Moments as Interval Variables", link: "https://www.researchgate.net/publication/385504113_The_method_for_structural_reliability_analysis_considering_the_first_three_moments_as_interval_variables", authors: ["Boyu Wang", "Xuan-Yi Zhang", "Yan-Gang Zhao", "Zhao-Hui Lu"], journal: "14th International Conference on Applications of Statistics and Probability in Civil Engineering (ICASP14, 2023)", status: "Published", comment: "" },
+    { type: "Conference", title: "Reliability Analysis Considering Uncertain Moments as Interval Variables", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang*", "Yan-Gang Zhao"], journal: "International Forum on Reliability Engineering and Risk Management (IFRERM2023)", status: "Published", comment: "Best Paper Award" }
   ]
 };
