@@ -491,6 +491,10 @@
       min-width: 155px;
     }
 
+    .papers td:nth-child(4) {
+      min-width: 185px;
+    }
+
     .papers td:nth-child(5) {
       white-space: nowrap;
     }
@@ -844,7 +848,7 @@
       if (s.includes('reject') || s.includes('withdraw')) return 'rose';
       if (s.includes('submit') || s.includes('review') || s.includes('revis')) return 'amber';
       if (s.includes('writing') || s.includes('draft') || s.includes('progress')) return 'blue';
-      if (s.includes('oral') || s.includes('poster') || s.includes('keynote') || s.includes('invited')) return 'teal';
+      if (s.includes('oral') || s.includes('poster') || s.includes('keynote') || s.includes('invited') || s.includes('口头')) return 'teal';
       return 'slate';
     }
 
