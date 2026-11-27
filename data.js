@@ -5,8 +5,9 @@ const dashboard = {
   subtitle: "Personal academic research planning",
   interests: ["Structural reliability analysis", "Imprecise probability", "Time-dependent reliability"],
   timeline: { end: "2027-03" },
-  // New tasks automatically use the next color in this palette; explicit colors may use these values.
-  ganttPalette: ["#76758b", "#ddacaa", "#b783bd", "#f1ab3d", "#f2a869", "#9ba5a4", "#c4b0a1", "#dcccb8", "#5b7352", "#294925"],
+  // New tasks automatically use the next color in ganttPalette (light) and ganttPaletteDark (dark); explicit colors may override them.
+  ganttPalette: ["#4a6fa5", "#5b9a8b", "#8b9d77", "#b58376", "#64748b", "#4c8396", "#a3906e", "#5e7f6b", "#8c7a76", "#3b5d82"],
+  ganttPaletteDark: ["#5b84bd", "#4ea193", "#7da47a", "#c2887b", "#7c8ea6", "#5697ad", "#b8a074", "#64997d", "#a68c86", "#4e78a6"],
   tasks: [
     { name: "Journal paper: TIRA-CL", periods: [["2026-08-01", "2026-10-31"], ["2026-11-21", "2026-12-10"]] },
     { name: "Journal paper: TIPP-C", periods: [["2026-08-01", "2026-08-20"], ["2026-10-21", "2026-11-30"]] },
@@ -23,6 +24,7 @@ const dashboard = {
     { year: "2023", name: "International Forum on Reliability Engineering and Risk Management (IFRERM2023)", location: "Yokohama, Japan", dates: "Feb.", title: "Reliability Analysis Considering Uncertain Moments as Interval Variables", status: "Online Oral" }
   ],
   // Paper titles use Title Case; keep articles, conjunctions and prepositions lowercase.
+  // Conference papers use abbreviation (plus year if omitted) with "City, Country" on a new line (omit state/province for AU/US/CA).
   papers: [
     { type: "Journal", title: "Third Moment Method for Reliability Analysis with Uncertain Moments Characterized as Interval Variables", link: "https://doi.org/10.1016/j.strusafe.2024.102499", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang*", "Yan-Gang Zhao"], journal: "Structural Safety 111, 102499 (2024)", status: "Published", comment: "", history: [
       { date: "2023-02-03", journal: "RESS", event: "Submitted" },
@@ -50,9 +52,9 @@ const dashboard = {
     { type: "Journal", title: "TIRA-CL: Time-Dependent Imprecise Reliability Analysis with Interval-Valued Correlation Lengths", authors: ["Boyu Wang", "Xuan-Yi Zhang*", "Marcos", "Yan-Gang Zhao", "Matthias"], journal: "Aiming for RESS", status: "Writing the first draft", comment: "Submission date: -" },
     { type: "Journal", title: "IS for Dynamic Reliability of Linear Structures under Non-Gaussian Non-White Noise Excitation", authors: ["To be discussed"], journal: "-", status: "Writing the first draft", comment: "Submission date: -" },
     { type: "Journal", title: "Time-Dependent Reliability Analysis of Engineering Structures under Epistemic Uncertainty: An Overview of Models and Methods", authors: ["To be discussed"], journal: "Aiming for Journal of Engineering Risk (JER)", status: "Planned", comment: "Submission date: -" },
-    { type: "Conference", title: "Hybrid Reliability Analysis with Uncertainty in Correlation Coefficients and First Two Statistical Moments", link: "https://doi.org/10.17877/tudobooks-11.161", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang", "Yan-Gang Zhao"], journal: "11th International Workshop on Reliable Engineering Computing (REC2026)", status: "Published", comment: "" },
-    { type: "Conference", title: "Reliability Analysis Considering Uncertain Correlation Coefficients as Interval Variables", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang*", "Yan-Gang Zhao"], journal: "9th International Symposium on Reliability Engineering and Risk Management (ISRERM2024)", status: "Published", comment: "" },
-    { type: "Conference", title: "The Method for Structural Reliability Analysis Considering the First Three Moments as Interval Variables", link: "https://www.researchgate.net/publication/385504113_The_method_for_structural_reliability_analysis_considering_the_first_three_moments_as_interval_variables", authors: ["Boyu Wang", "Xuan-Yi Zhang", "Yan-Gang Zhao", "Zhao-Hui Lu"], journal: "14th International Conference on Applications of Statistics and Probability in Civil Engineering (ICASP14, 2023)", status: "Published", comment: "" },
-    { type: "Conference", title: "Reliability Analysis Considering Uncertain Moments as Interval Variables", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang*", "Yan-Gang Zhao"], journal: "International Forum on Reliability Engineering and Risk Management (IFRERM2023)", status: "Published", comment: "Best Paper Award" }
+    { type: "Conference", title: "Hybrid Reliability Analysis with Uncertainty in Correlation Coefficients and First Two Statistical Moments", link: "https://doi.org/10.17877/tudobooks-11.161", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang", "Yan-Gang Zhao"], journal: "REC2026\nDortmund, Germany", status: "Published", comment: "" },
+    { type: "Conference", title: "Reliability Analysis Considering Uncertain Correlation Coefficients as Interval Variables", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang*", "Yan-Gang Zhao"], journal: "ISRERM2024\nHefei, China", status: "Published", comment: "" },
+    { type: "Conference", title: "The Method for Structural Reliability Analysis Considering the First Three Moments as Interval Variables", link: "https://www.researchgate.net/publication/385504113_The_method_for_structural_reliability_analysis_considering_the_first_three_moments_as_interval_variables", authors: ["Boyu Wang", "Xuan-Yi Zhang", "Yan-Gang Zhao", "Zhao-Hui Lu"], journal: "ICASP14 (2023)\nDublin, Ireland", status: "Published", comment: "" },
+    { type: "Conference", title: "Reliability Analysis Considering Uncertain Moments as Interval Variables", authors: ["Bo-Yu Wang", "Xuan-Yi Zhang*", "Yan-Gang Zhao"], journal: "IFRERM2023\nYokohama, Japan", status: "Published", comment: "Best Paper Award" }
   ]
 };

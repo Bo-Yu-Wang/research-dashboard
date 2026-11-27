@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boyu’s Research Dashboard</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="favicon.png">
   <script>
     (function () {
       try {
@@ -410,9 +413,14 @@
     }
 
     .timeline td.gantt-active {
+      background-color: var(--gantt-light);
       cursor: pointer;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.08);
-      transition: filter 0.12s ease;
+      transition: background-color 0.2s ease, filter 0.12s ease;
+    }
+
+    [data-theme="dark"] .timeline td.gantt-active {
+      background-color: var(--gantt-dark);
     }
 
     .timeline td.gantt-active:hover {
@@ -493,6 +501,7 @@
 
     .papers td:nth-child(4) {
       min-width: 185px;
+      white-space: pre-line;
     }
 
     .papers td:nth-child(5) {
@@ -999,11 +1008,13 @@
       tooltip.setAttribute('aria-hidden', 'true');
     }
 
+    const darkPalette = d.ganttPaletteDark || d.ganttPalette;
     for (const [taskIndex, task] of d.tasks.entries()) {
       if (!task.periods.some(([s, e]) => s <= windowEnd && e >= windowStart)) continue;
       const row = body.insertRow();
       cell(row, 'td', task.name);
-      const color = task.color || d.ganttPalette[taskIndex % d.ganttPalette.length];
+      const lightColor = task.color || d.ganttPalette[taskIndex % d.ganttPalette.length];
+      const darkColor = task.darkColor || task.color || darkPalette[taskIndex % darkPalette.length];
 
       for (const slot of slots) {
         const td = cell(row, 'td', '');
@@ -1014,7 +1025,8 @@
         const matched = task.periods.filter(([s, e]) => s <= slot.end && e >= slot.start);
         if (matched.length) {
           td.classList.add('gantt-active');
-          td.style.backgroundColor = color;
+          td.style.setProperty('--gantt-light', lightColor);
+          td.style.setProperty('--gantt-dark', darkColor);
           const periodSummary = matched
             .map(([s, e]) => `${s} – ${e} (${daysInclusive(s, e)}d)`)
             .join(' · ');
@@ -1088,7 +1100,7 @@
 
     table(
       'papers',
-      ['Type', 'Name', 'Authors', 'Journal', 'Status', 'Comment'],
+      ['Type', 'Name', 'Authors', 'Journal / Conference', 'Status', 'Notes & History'],
       d.papers.map(p => [
         p.type,
         link(p.link, p.title),

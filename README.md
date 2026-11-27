@@ -1,15 +1,15 @@
-# Boyu‘s Research Dashboard
+# Boyu’s Research Dashboard
 
 简洁的静态科研主页。没有数据库、登录、构建工具或插件。通过 `data.js` 维护科研任务、会议与论文记录。
 
 ## 部署
 1. 在 GitHub 创建新的仓库 `research-dashboard`（不要覆盖原有个人主页）。普通 GitHub Pages 网站为公开访问；请不要放入未公开论文或私人数据。
-2. 将 `index.html`、`data.js` 和 `.nojekyll` 上传到仓库根目录（可以不上传本 README）。
+2. 将 `index.html`、`data.js`、`favicon.png`、`favicon.ico` 和 `.nojekyll` 上传到仓库根目录（可以不上传本 README）。
 3. Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)` → Save。
 4. 部署成功后访问 `https://YOUR-USERNAME.github.io/research-dashboard/`。
 
 ## 更新
-在 GitHub 仓库打开 `data.js`，点击铅笔编辑并 Commit changes。所有设备访问同一个地址，部署完成后显示更新结果。日期采用 YYYY-MM-DD。甘特图按每月上中下旬自动计算，可为一个任务填写多个日期区间。甘特图采用 `ganttPalette` 中的十种配色（76758b、ddacaa、b783bd、f1ab3d、f2a869、9ba5a4、c4b0a1、dcccb8、5b7352、294925）。任务不填写 `color` 时按顺序自动选色，用完后循环；需要固定颜色时可填写色板中的十六进制颜色，例如 `color: "#76758b"`。会议的 `link` 放在会议名称上，`titleLink` 放在报告题目上，`status` 可填写 Oral、Online Oral 或 Planned。`dates` 使用 `Sep. 2-6` 格式，不重复年份；只有月份时填写 `Oct.`。论文的 `link` 指向 DOI，`history` 保存 `{ date: "YYYY-MM-DD", journal: "SS", event: "Submitted" }` 投稿事件，在页面中展开查看。修改布局才需要编辑 `index.html`。
+在 GitHub 仓库打开 `data.js`，点击铅笔编辑并 Commit changes。所有设备访问同一个地址，部署完成后显示更新结果。日期采用 YYYY-MM-DD。甘特图按每月上中下旬自动计算，可为一个任务填写多个日期区间。甘特图在浅色与深色模式下分别采用 `ganttPalette` 与 `ganttPaletteDark` 中的十组配色（浅色：4a6fa5、5b9a8b、8b9d77、b58376、64748b、4c8396、a3906e、5e7f6b、8c7a76、3b5d82；深色：5b84bd、4ea193、7da47a、c2887b、7c8ea6、5697ad、b8a074、64997d、a68c86、4e78a6）。任务不填写 `color` 时按顺序自动选色，用完后循环；需要固定颜色时可填写十六进制颜色（如 `color: "#4a6fa5"`，深色模式可另指定 `darkColor`）。会议的 `link` 放在会议名称上，`titleLink` 放在报告题目上，`status` 可填写 Oral、Online Oral、口头报告或 Planned。`dates` 使用 `Sep. 2-6` 格式，不重复年份；只有月份时填写 `Oct.`。论文的 `link` 指向 DOI，`history` 保存 `{ date: "YYYY-MM-DD", journal: "SS", event: "Submitted" }` 投稿事件，在页面中展开查看；会议论文的 `journal` 项采用“会议缩写（不含年份时补上年份）+ 换行 + 城市, 国家”（澳、美、加地址省略州/省名）。修改布局才需要编辑 `index.html`。
 
 ## 本地预览
 将两个文件放在同一目录，浏览器打开 `index.html` 即可。
