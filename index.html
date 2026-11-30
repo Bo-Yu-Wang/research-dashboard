@@ -1058,7 +1058,8 @@
       const div = node('div');
       for (const name of names) {
         const author = node('div', name);
-        if (name === 'Bo-Yu Wang' || name === 'Boyu Wang') author.className = 'author-self';
+        const normalized = name.replace(/\*+$/, '').trim();
+        if (normalized === 'Bo-Yu Wang' || normalized === 'Boyu Wang') author.className = 'author-self';
         div.append(author);
       }
       return div;
