@@ -13,7 +13,8 @@ const dashboard = {
     { name: "Journal paper: TIPP-C", periods: [["2026-08-01", "2026-08-20"], ["2026-10-21", "2026-11-30"]] },
     { name: "Journal paper: IS for dynamic reliability analysis", periods: [["2026-09-01", "2026-09-30"], ["2026-12-01", "2027-01-31"]] },
     { name: "Journal paper: Overview of epistemic uncertainty in TRA", periods: [["2027-01-01", "2027-03-30"]] },
-    { name: "Idea: Reweighting", periods: [["2026-12-01", "2027-01-31"]] }
+    { name: "Idea: Reweighting", periods: [["2026-12-01", "2027-01-31"]] },
+    { name: "Journal paper: SAMoM", periods: [["2026-12-01", "2027-03-31"]] }
   ],
   conferences: [
     { year: "2027", name: "15th International Conference on Applications of Statistics and Probability in Civil Engineering (ICASP15)", link: "https://www.icasp15.com/", location: "Melbourne, Victoria, Australia", dates: "Dec. 13-16", title: "To be determined", status: "Planned" },
