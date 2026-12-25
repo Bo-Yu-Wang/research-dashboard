@@ -342,7 +342,7 @@
       background: var(--surface-hover);
     }
 
-    /* Gantt Chart (original solid-block style + refined palette & today indicator) */
+    /* Gantt chart */
     .timeline {
       width: 100%;
       min-width: 820px;
@@ -413,14 +413,15 @@
     }
 
     .timeline td.gantt-active {
-      background-color: var(--gantt-light);
+      --gantt-fill: color-mix(in srgb, var(--gantt-light) 74%, transparent);
+      background-image: linear-gradient(var(--gantt-fill), var(--gantt-fill));
       cursor: pointer;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.08);
       transition: background-color 0.2s ease, filter 0.12s ease;
     }
 
     [data-theme="dark"] .timeline td.gantt-active {
-      background-color: var(--gantt-dark);
+      --gantt-fill: color-mix(in srgb, var(--gantt-dark) 74%, transparent);
     }
 
     .timeline td.gantt-active:hover {

@@ -4,10 +4,10 @@ const dashboard = {
   title: "Boyu’s Research Dashboard",
   subtitle: "Personal academic research planning",
   interests: ["Structural reliability analysis", "Imprecise probability", "Time-dependent reliability"],
-  timeline: { end: "2027-03" },
+  timeline: { end: "2027-05" },
   // New tasks automatically use the next color in ganttPalette (light) and ganttPaletteDark (dark); explicit colors may override them.
-  ganttPalette: ["#4a6fa5", "#5b9a8b", "#8b9d77", "#b58376", "#64748b", "#4c8396", "#a3906e", "#5e7f6b", "#8c7a76", "#3b5d82"],
-  ganttPaletteDark: ["#5b84bd", "#4ea193", "#7da47a", "#c2887b", "#7c8ea6", "#5697ad", "#b8a074", "#64997d", "#a68c86", "#4e78a6"],
+  ganttPalette: ["#2768e8", "#079e86", "#77a521", "#ed6842", "#7560d4", "#0598c8", "#d0900d", "#159c56", "#d44d80", "#3956bb"],
+  ganttPaletteDark: ["#5593ff", "#28d2b4", "#a5d94c", "#ff9266", "#aa93ff", "#42c9ff", "#ffc34b", "#50d988", "#ff85b3", "#8096ff"],
   tasks: [
     { name: "Journal paper: TIRA-CL", periods: [["2026-08-01", "2026-10-31"], ["2026-11-21", "2026-12-10"]] },
     { name: "Journal paper: TIPP-C", periods: [["2026-08-01", "2026-08-20"], ["2026-10-21", "2026-11-30"]] },
